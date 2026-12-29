@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 Cue 規劃交辦，也為 Cue Agent 工作流設計｜AI Agent 交辦卡產生器</title>
-<meta name="description" content="整理好任務目標、背景脈絡、執行限制與交付成果，一鍵複製 Markdown，貼給 Cue Agent 或其他 AI Agent。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
+<meta name="description" content="把目標、意圖、背景、邊界、驗收條件與交付成果整理成一張交辦卡，一鍵複製 Markdown，貼給 Cue Agent。附 14 個跨產業範例與專家交辦原則。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
 <meta name="theme-color" content="#f6f3ec">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://tboydar.github.io/ai-agent-handoff-card/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="AI Agent 交辦卡產生器">
 <meta property="og:title" content="用 Cue 規劃交辦，也為 Cue Agent 工作流設計｜AI Agent 交辦卡產生器">
-<meta property="og:description" content="整理好任務目標、背景脈絡、執行限制與交付成果，一鍵複製 Markdown，貼給 Cue Agent 或其他 AI Agent。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
+<meta property="og:description" content="把目標、意圖、背景、邊界、驗收條件與交付成果整理成一張交辦卡，一鍵複製 Markdown，貼給 Cue Agent。附 14 個跨產業範例與專家交辦原則。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
 <meta property="og:url" content="https://tboydar.github.io/ai-agent-handoff-card/">
 <meta property="og:image" content="https://tboydar.github.io/ai-agent-handoff-card/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="AI Agent 交辦卡產生器：用 Cue 規劃交辦，也為 Cue Agent 工作流設計">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="用 Cue 規劃交辦，也為 Cue Agent 工作流設計｜AI Agent 交辦卡產生器">
-<meta name="twitter:description" content="整理好任務目標、背景脈絡、執行限制與交付成果，一鍵複製 Markdown，貼給 Cue Agent 或其他 AI Agent。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
+<meta name="twitter:description" content="把目標、意圖、背景、邊界、驗收條件與交付成果整理成一張交辦卡，一鍵複製 Markdown，貼給 Cue Agent。附 14 個跨產業範例與專家交辦原則。獨立小工具，免登入、無後端，輸入只留在你的瀏覽器。">
 <meta name="twitter:image" content="https://tboydar.github.io/ai-agent-handoff-card/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a37'/%3E%3Crect x='14' y='20' width='36' height='28' rx='5' fill='%23e8a15a' opacity='.55' transform='rotate(-8 32 34)'/%3E%3Crect x='14' y='16' width='36' height='30' rx='5' fill='%23fbf9f4'/%3E%3Crect x='20' y='24' width='18' height='3.5' rx='1.75' fill='%23c8642a'/%3E%3Crect x='20' y='31' width='24' height='3' rx='1.5' fill='%231f2a37' opacity='.55'/%3E%3Crect x='20' y='37' width='16' height='3' rx='1.5' fill='%231f2a37' opacity='.35'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -33,12 +33,13 @@
     <div class="hero-copy">
       <p class="product-name">AI Agent 交辦卡產生器</p>
       <h1><span>用 Cue 規劃交辦，</span><span>也為 <span class="nowrap">Cue Agent</span> 工作流設計</span></h1>
-      <p class="lede">整理好任務目標、背景脈絡、執行限制與交付成果，一鍵複製 Markdown，貼給 Cue Agent 或其他 AI Agent。</p>
+      <p class="lede">把目標、意圖、背景、邊界、驗收條件與交付成果整理成一張交辦卡，一鍵複製 Markdown，貼給 Cue Agent。Cue 的 agent 有自己的電腦，也能寄信、付款，所以交辦時要先寫清楚邊界，以及哪些動作要先問你。</p>
       <p class="origin">這個工具由 Cue 規劃需求、寫好交辦卡，交給另一個 AI Agent 實作與部署，最後由我驗收上線（Cue 沒有存取 GitHub）。</p>
       <div class="hero-actions">
         <a class="btn btn-dark" href="#tool">開始撰寫交辦卡</a>
         <a class="btn btn-primary" href="https://cue.im/" target="_blank" rel="noopener">了解／下載 Cue<span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a>
-        <a class="btn btn-ghost" href="#workflow">看使用情境</a>
+        <a class="btn btn-ghost" href="#examples">看 14 個範例</a>
+        <a class="btn btn-ghost" href="#why-cue">為什麼交給 Cue／Manus</a>
       </div>
       <p class="eyebrow privacy-pill"><span class="dot" aria-hidden="true"></span>免登入 · 無後端 · 輸入只留在瀏覽器</p>
     </div>
@@ -75,12 +76,21 @@
     <div class="panel-head">
       <div>
         <h2 id="formTitle">填寫交辦內容</h2>
-        <p class="panel-sub">標示「主要」的四個欄位會組成交辦卡的主體。</p>
+        <p class="panel-sub">四個主要欄位加上意圖；邊界與驗收放在下方「進階」。</p>
       </div>
       <div class="head-actions">
         <button type="button" class="btn btn-ghost" id="loadSample">載入範例</button>
         <button type="button" class="btn btn-ghost" id="resetForm">清除</button>
       </div>
+    </div>
+
+    <div class="mode-box">
+      <label class="switch" for="cueMode">
+        <input type="checkbox" id="cueMode" role="switch" checked aria-describedby="cueModeHint">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">Cue/Manus 模式</span>
+      </label>
+      <p class="hint" id="cueModeHint">開啟時，交辦卡會加上給 Cue／Manus 的專屬段落：可用工具、附來源、不可逆動作前停下、交付檔案。關閉後是通用版本，可貼給其他 AI Agent。</p>
     </div>
 
     <form id="cardForm" novalidate autocomplete="off">
@@ -89,48 +99,130 @@
           <label for="goal"><span class="num">01</span>任務目標</label>
           <span class="tag">主要</span>
         </div>
-        <p class="hint" id="goalHint">這次要完成什麼？用一句話寫出可驗收的結果。</p>
+        <p class="hint" id="goalHint">這次要完成什麼？用一句話寫出可以檢查的結果。</p>
         <textarea id="goal" name="goal" rows="3" aria-describedby="goalHint" placeholder="例如：整理一份給新成員的專案上手指南"></textarea>
       </div>
 
       <div class="field">
         <div class="label-row">
-          <label for="context"><span class="num">02</span>背景／必要脈絡</label>
+          <label for="intent"><span class="num">02</span>意圖與期望終局</label>
+          <span class="tag tag-rec">建議</span>
+        </div>
+        <p class="hint" id="intentHint">為什麼要做？做完之後，誰會拿它做什麼決定？計畫行不通時，Agent 可以依這個意圖自行判斷。</p>
+        <textarea id="intent" name="intent" rows="2" aria-describedby="intentHint" placeholder="例如：讓新成員第一天就能自己跑起專案，減少資深同事重複回答"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="context"><span class="num">03</span>背景／必要脈絡</label>
           <span class="tag">主要</span>
         </div>
-        <p class="hint" id="contextHint">Agent 需要知道的前提：對象、現況、可用資料、相關限制的由來。</p>
+        <p class="hint" id="contextHint">Agent 看不到的前提：對象、現況、你的偏好、相關限制的由來。</p>
         <textarea id="context" name="context" rows="4" aria-describedby="contextHint" placeholder="例如：讀者是第一次加入的工程師，手上只有現有的 README"></textarea>
       </div>
 
       <div class="field">
         <div class="label-row">
-          <label for="constraints"><span class="num">03</span>執行要求或限制</label>
+          <label for="constraints"><span class="num">04</span>執行要求或限制</label>
           <span class="tag">主要</span>
         </div>
-        <p class="hint" id="constraintsHint">必須遵守或不能做的事，一行一項會自動轉成清單。</p>
-        <textarea id="constraints" name="constraints" rows="4" aria-describedby="constraintsHint" placeholder="例如：&#10;只用提供的資料，不自行補充&#10;全文不超過 500 字"></textarea>
+        <p class="hint" id="constraintsHint">必須遵守的做法，一行一項會自動轉成清單。</p>
+        <textarea id="constraints" name="constraints" rows="3" aria-describedby="constraintsHint" placeholder="例如：&#10;只用提供的資料，不自行補充&#10;全文不超過 500 字"></textarea>
       </div>
 
       <div class="field">
         <div class="label-row">
-          <label for="deliverables"><span class="num">04</span>交付成果</label>
+          <label for="deliverables"><span class="num">05</span>交付成果</label>
           <span class="tag">主要</span>
         </div>
-        <p class="hint" id="deliverablesHint">最後要交出什麼？格式、數量、放在哪裡。</p>
+        <p class="hint" id="deliverablesHint">最後要交出什麼？內容、數量、放在哪裡。</p>
         <textarea id="deliverables" name="deliverables" rows="3" aria-describedby="deliverablesHint" placeholder="例如：一份 Markdown 文件，包含三個步驟與檢查清單"></textarea>
       </div>
 
       <details class="optional" id="optionalBlock">
-        <summary>選填：回報格式、優先度</summary>
+        <summary>進階：邊界與驗收 <span class="adv-count" id="advCount"></span></summary>
+        <p class="hint adv-intro">這些欄位讓 Agent 知道做到什麼程度算完成、哪裡不能碰、何時要停下來問你。</p>
+
         <div class="field">
           <div class="label-row">
-            <label for="report"><span class="num">05</span>回報格式</label>
+            <label for="acceptance"><span class="num">06</span>成功標準／驗收條件</label>
+            <span class="tag tag-rec">建議</span>
+          </div>
+          <p class="hint" id="acceptanceHint">怎樣才算完成？寫成可以逐項勾選的條件，並請 Agent 交付前自己對照一次。</p>
+          <textarea id="acceptance" name="acceptance" rows="3" aria-describedby="acceptanceHint" placeholder="例如：&#10;每個步驟都能照著操作&#10;每個外部連結都能打開"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="resources"><span class="num">07</span>可用資源與起點</label>
             <span class="tag tag-opt">選填</span>
           </div>
-          <textarea id="report" name="report" rows="2" placeholder="例如：先給完成的成果，再列出需要人工確認的地方"></textarea>
+          <p class="hint" id="resourcesHint">可以從哪裡開始：連結、檔案、資料夾，以及可以使用的帳號或連接服務範圍。</p>
+          <textarea id="resources" name="resources" rows="2" aria-describedby="resourcesHint" placeholder="例如：&#10;附件：README.md&#10;只使用公開網頁，不登入任何帳號"></textarea>
         </div>
+
+        <div class="field-pair">
+          <div class="field">
+            <div class="label-row">
+              <label for="canDo"><span class="num">08</span>邊界：可以做</label>
+              <span class="tag tag-opt">選填</span>
+            </div>
+            <textarea id="canDo" name="canDo" rows="3" placeholder="例如：&#10;瀏覽公開網站&#10;整理成表格檔"></textarea>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="cannotDo"><span class="num">09</span>邊界：不可以做</label>
+              <span class="tag tag-rec">建議</span>
+            </div>
+            <textarea id="cannotDo" name="cannotDo" rows="3" aria-describedby="cannotHint" placeholder="例如：&#10;不可付款或下單&#10;不可寄信或聯絡任何人&#10;不可刪除檔案"></textarea>
+            <p class="hint" id="cannotHint">不可付款、不可寄信、不可登入某些帳號、不可刪除……</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="checkpoints"><span class="num">10</span>自主程度與檢查點</label>
+            <span class="tag tag-rec">建議</span>
+          </div>
+          <p class="hint" id="checkpointsHint">哪些步驟可以自己決定？什麼時候要停下來問你？</p>
+          <textarea id="checkpoints" name="checkpoints" rows="2" aria-describedby="checkpointsHint" placeholder="例如：&#10;資料蒐集與整理可自行進行&#10;開始撰寫前，先給我大綱確認"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="budget"><span class="num">11</span>預算／時間上限</label>
+            <span class="tag tag-opt">選填</span>
+          </div>
+          <textarea id="budget" name="budget" rows="2" placeholder="例如：研究範圍最多 8 個來源；同一問題失敗 2 次就停下來回報"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="format"><span class="num">12</span>交付格式</label>
+            <span class="tag tag-opt">選填</span>
+          </div>
+          <p class="hint" id="formatHint">報告、表格、簡報、網站或檔案；檔名與語言。</p>
+          <textarea id="format" name="format" rows="2" aria-describedby="formatHint" placeholder="例如：一份 .xlsx 比較表，加一份一頁摘要 .md，正體中文"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="report"><span class="num">13</span>回報方式</label>
+            <span class="tag tag-opt">選填</span>
+          </div>
+          <textarea id="report" name="report" rows="2" placeholder="例如：先給完成的成果，再列出失敗過、不確定、需要人工確認的地方"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="risks"><span class="num">14</span>風險與已知坑</label>
+            <span class="tag tag-opt">選填</span>
+          </div>
+          <textarea id="risks" name="risks" rows="2" placeholder="例如：部分網站需要登入才能看價格，遇到時不要嘗試登入，改標記為待確認"></textarea>
+        </div>
+
         <fieldset class="field priority">
-          <legend><span class="num">06</span>優先度 <span class="tag tag-opt">選填</span></legend>
+          <legend><span class="num">15</span>優先度 <span class="tag tag-opt">選填</span></legend>
           <div class="seg" role="radiogroup">
             <label><input type="radio" name="priority" value=""><span>不指定</span></label>
             <label><input type="radio" name="priority" value="高"><span>高</span></label>
@@ -151,10 +243,13 @@
       <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
     </div>
 
+    <div class="checklist" id="checklist" aria-live="polite" hidden></div>
+
     <div class="card-sheet">
       <div class="sheet-bar" aria-hidden="true">
         <span></span><span></span><span></span>
         <em>handoff-card.md</em>
+        <span class="mode-badge" id="modeBadge">Cue/Manus 模式</span>
       </div>
       <pre id="preview" class="preview" tabindex="0" aria-label="交辦卡預覽內容"></pre>
     </div>
@@ -170,10 +265,93 @@
       </button>
     </div>
     <p class="status" id="status" role="status" aria-live="polite"></p>
-    <p class="preview-manual">複製後，請手動貼給 Cue Agent 或其他 AI Agent。</p>
+    <p class="preview-manual">複製後，請手動貼給 Cue Agent 或其他 AI Agent。檢查清單只顯示在這裡，不會複製進交辦卡。</p>
     <p class="privacy-note">所有內容只在你的瀏覽器裡處理，不會上傳到任何伺服器，也不會自動儲存；重新整理頁面後內容會清空。</p>
   </section>
 </div>
+
+<section class="section" id="examples" aria-labelledby="examplesTitle">
+  <div class="section-head">
+    <p class="kicker">跨產業範例</p>
+    <h2 id="examplesTitle">14 個寫好邊界與驗收的交辦範例</h2>
+    <p>每個範例都示範一種交辦原則，並寫明不可以做的事與驗收條件。按一下就會載入表單，可以直接改成你的任務。</p>
+    <p class="small-note">範例皆為虛構情境，用來示範寫法，不代表任何公司或專業意見。</p>
+  </div>
+  <div class="chips" id="exampleFilters" role="group" aria-label="依類別篩選範例"></div>
+  <div class="example-grid" id="exampleGrid"></div>
+  <p class="small-note" id="exampleStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="section" id="why-cue" aria-labelledby="whyTitle">
+  <div class="section-head">
+    <p class="kicker">Cue／Manus 特色</p>
+    <h2 id="whyTitle">為什麼交給 Cue／Manus</h2>
+    <p>Cue 是 Manus 推出的個人 AI agent。依 <a href="https://cue.im/" target="_blank" rel="noopener">Cue 官網<span class="sr-only">（另開新分頁）</span></a>，每個 agent 有自己的電腦工作區、email、電話號碼與錢包，登出後仍會繼續工作；你可以設定它能用哪些工具、哪些動作需要你核准。Manus 則說明每個任務會分配一台<a href="https://manus.im/blog/manus-sandbox" target="_blank" rel="noopener">隔離的雲端電腦<span class="sr-only">（另開新分頁）</span></a>，有瀏覽器、檔案系統與程式工具，能做網站與檔案。正因為它能自己動手、甚至對外行動，交辦卡才需要把邊界寫清楚。</p>
+  </div>
+
+  <div class="fit-grid">
+    <div class="fit-card fit-yes">
+      <h3>適合交給它的</h3>
+      <ul>
+        <li>多步驟的網路研究：找資料、比對、整理成表格</li>
+        <li>把蒐集到的資料整理成比較表、清單或摘要</li>
+        <li>產出可以直接看的交付物：報告、表格、簡報、網站草稿、檔案</li>
+        <li>需要較長時間、步驟多的任務</li>
+        <li>定期追蹤與提醒：Cue 有 routines，Manus 有排程任務</li>
+        <li>大量項目的平行研究：Manus Wide Research（推出時提供給 Pro 方案，是否可用以帳戶顯示為準）</li>
+      </ul>
+    </div>
+    <div class="fit-card fit-no">
+      <h3>不適合直接放手的</h3>
+      <ul>
+        <li>需要登入你私人帳號、或牽涉付款與下單的步驟</li>
+        <li>寄信、打電話、對外聯絡等高風險送出動作</li>
+        <li>只有你能做的模糊決定，例如取捨、立場與承諾</li>
+        <li>醫療、法律、投資等需要專業判斷並負責的結論</li>
+        <li>會改動正式環境或刪除資料的操作</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="value-grid">
+    <div class="value-card">
+      <p class="value-label">效益：你可以拿到的</p>
+      <ul>
+        <li>省下多步驟工作中來回查找、整理的時間</li>
+        <li>同時處理多個項目的研究與比對</li>
+        <li>一份整理好、附來源、可以直接檢查的交付物</li>
+        <li>你不在線上時，仍能持續進行或定期追蹤</li>
+      </ul>
+    </div>
+    <div class="value-card value-keep">
+      <p class="value-label">邊界：你要自己保留的</p>
+      <ul>
+        <li>核對來源、數字與事實</li>
+        <li>核准寄送、付款、發布、刪除等不可逆動作</li>
+        <li>決定哪些帳號與資料可以讓它接觸</li>
+        <li>最後的判斷與對外負責</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small-note">Cue 是否提供與 Manus 相同的 Wide Research 或排程任務，Cue 官網沒有明寫，請以產品內顯示為準。以上是依公開資料整理的使用建議，不是 Cue 或 Manus 的官方規範。</p>
+</section>
+
+<section class="section" id="experts" aria-labelledby="expertsTitle">
+  <div class="section-head">
+    <p class="kicker">專家怎麼交辦</p>
+    <h2 id="expertsTitle">把交辦寫好的 7 個原則</h2>
+    <p>以下為轉述整理，點來源可看原文。</p>
+  </div>
+  <ol class="principles">
+    <li><strong>先寫意圖與終局。</strong><span>美軍任務式指揮強調，每個行動背後要有任務、目的與對終局的想像；不知道要到哪裡，就給不出意圖。</span><a href="https://www.army.mil/article/215297/mission_command_requires_sharp_commanders_intent" target="_blank" rel="noopener">美國陸軍：Mission command requires sharp commander's intent<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>說清楚「完成」長什麼樣。</strong><span>事先說明修好或完成的樣子，並給一個可以執行的檢查，能減少來回修正。</span><a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic：Best practices for Claude Code<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>補上它看不到的背景，但不多不少。</strong><span>指示要清楚，落在不過度寫死、也不模糊到假設對方知道背景的位置；用最少但完整的資訊描述期望。</span><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic：Effective context engineering for AI agents<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>給起點：連結與檔案。</strong><span>Manus 團隊把檔案系統當作外部記憶，內容可以不放進對話，只要保留網址或檔案路徑。</span><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank" rel="noopener">Manus：Context Engineering for AI Agents<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>設檢查點與停止條件。</strong><span>Agent 可以在檢查點或遇到阻礙時停下來請人回饋，也常需要設定停止條件來維持控制。</span><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic：Building effective agents<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>高風險、不可逆的動作交給人。</strong><span>付款、取消訂單這類敏感或不可逆的動作，應觸發人工監督；超過重試上限時也要把控制權交回人。</span><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener">OpenAI：A practical guide to building agents<span class="sr-only">（另開新分頁）</span></a></li>
+    <li><strong>由你設定核准邊界。</strong><span>Cue 說明你可以控制 agent 能接觸什麼、哪些動作需要核准，並在過程中檢查它的工作。</span><a href="https://cue.im/" target="_blank" rel="noopener">Cue 官網 FAQ<span class="sr-only">（另開新分頁）</span></a></li>
+  </ol>
+</section>
 
 <section class="section" id="workflow" aria-labelledby="workflowTitle">
   <div class="section-head">
@@ -234,13 +412,13 @@
   <div class="final-cta">
     <div>
       <p class="kicker kicker-light">從一張交辦卡開始</p>
-      <h2 id="cueTitle">寫清楚，再交給 Cue Agent</h2>
-      <p>在上方整理好任務，複製 Markdown 後手動貼到 Cue。Agent 完成後，記得回到交辦卡逐項驗收。</p>
-      <p>這個工具由 Cue 規劃需求、寫好交辦卡，交給另一個 AI Agent 實作與部署，最後由我驗收上線（Cue 沒有存取 GitHub）。同樣的四個欄位也可以用在其他 AI Agent 上。</p>
+      <h2 id="cueTitle">寫清楚邊界，再交給 Cue Agent</h2>
+      <p>在上方整理好任務、邊界與驗收條件，複製 Markdown 後手動貼到 Cue。Agent 完成後，記得回到交辦卡逐項驗收。</p>
+      <p>這個工具由 Cue 規劃需求、寫好交辦卡，交給另一個 AI Agent 實作與部署，最後由我驗收上線（Cue 沒有存取 GitHub）。關掉 Cue/Manus 模式後，同一張卡也可以用在其他 AI Agent 上。</p>
     </div>
     <div class="final-actions">
       <a class="btn btn-primary" href="https://cue.im/" target="_blank" rel="noopener">了解／下載 Cue<span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a>
-      
+
       <div class="invite">
         <div class="invite-row">
           <span class="invite-label">邀請碼</span>
