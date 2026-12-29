@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent 交辦卡產生器</title>
+<meta name="description" content="把任務目標、背景脈絡、執行限制與交付成果整理成結構清楚、可一鍵複製的 AI Agent 交辦卡。免登入、無後端，輸入只留在你的瀏覽器。">
+<meta name="theme-color" content="#f6f3ec">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://tboydar.github.io/ai-agent-handoff-card/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="AI Agent 交辦卡產生器">
+<meta property="og:title" content="AI Agent 交辦卡產生器">
+<meta property="og:description" content="把模糊的交辦整理成結構清楚、可一鍵複製的 Agent handoff prompt。免登入，輸入只留在瀏覽器。">
+<meta property="og:url" content="https://tboydar.github.io/ai-agent-handoff-card/">
+<meta property="og:image" content="https://tboydar.github.io/ai-agent-handoff-card/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Agent 交辦卡產生器：左側表單、右側即時預覽的交辦卡">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent 交辦卡產生器">
+<meta name="twitter:description" content="把模糊的交辦整理成結構清楚、可一鍵複製的 Agent handoff prompt。免登入，輸入只留在瀏覽器。">
+<meta name="twitter:image" content="https://tboydar.github.io/ai-agent-handoff-card/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a37'/%3E%3Crect x='14' y='20' width='36' height='28' rx='5' fill='%23e8a15a' opacity='.55' transform='rotate(-8 32 34)'/%3E%3Crect x='14' y='16' width='36' height='30' rx='5' fill='%23fbf9f4'/%3E%3Crect x='20' y='24' width='18' height='3.5' rx='1.75' fill='%23c8642a'/%3E%3Crect x='20' y='31' width='24' height='3' rx='1.5' fill='%231f2a37' opacity='.55'/%3E%3Crect x='20' y='37' width='16' height='3' rx='1.5' fill='%231f2a37' opacity='.35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到表單</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>免登入 · 無後端 · 輸入只留在瀏覽器</p>
+      <h1>AI Agent 交辦卡產生器</h1>
+      <p class="lede">把目標、脈絡、限制和交付成果整理成一張結構清楚的交辦卡，一鍵複製就能貼給 AI Agent。</p>
+      <ul class="hero-points">
+        <li>邊打字邊產生預覽</li>
+        <li>一鍵複製 Markdown</li>
+        <li>附可直接體驗的範例</li>
+      </ul>
+    </div>
+    <div class="hero-visual" id="visual">
+      <div class="stack-fallback" id="stackFallback" aria-hidden="true">
+        <div class="fb-card fb-4" data-layer="3"><span>04 交付成果</span></div>
+        <div class="fb-card fb-3" data-layer="2"><span>03 執行要求或限制</span></div>
+        <div class="fb-card fb-2" data-layer="1"><span>02 背景／必要脈絡</span></div>
+        <div class="fb-card fb-1" data-layer="0"><span>01 任務目標</span></div>
+      </div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <p class="visual-caption" aria-hidden="true"><span id="visualCount">0</span> / 4 個主要欄位已填寫</p>
+    </div>
+  </div>
+</header>
+
+<main id="tool" class="tool">
+  <section class="panel form-panel" aria-labelledby="formTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="formTitle">填寫交辦內容</h2>
+        <p class="panel-sub">標示「主要」的四個欄位會組成交辦卡的主體。</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-ghost" id="loadSample">載入範例</button>
+        <button type="button" class="btn btn-ghost" id="resetForm">清除</button>
+      </div>
+    </div>
+
+    <form id="cardForm" novalidate autocomplete="off">
+      <div class="field">
+        <div class="label-row">
+          <label for="goal"><span class="num">01</span>任務目標</label>
+          <span class="tag">主要</span>
+        </div>
+        <p class="hint" id="goalHint">這次要完成什麼？用一句話寫出可驗收的結果。</p>
+        <textarea id="goal" name="goal" rows="3" aria-describedby="goalHint" placeholder="例如：整理一份給新成員的專案上手指南"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="context"><span class="num">02</span>背景／必要脈絡</label>
+          <span class="tag">主要</span>
+        </div>
+        <p class="hint" id="contextHint">Agent 需要知道的前提：對象、現況、可用資料、相關限制的由來。</p>
+        <textarea id="context" name="context" rows="4" aria-describedby="contextHint" placeholder="例如：讀者是第一次加入的工程師，手上只有現有的 README"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="constraints"><span class="num">03</span>執行要求或限制</label>
+          <span class="tag">主要</span>
+        </div>
+        <p class="hint" id="constraintsHint">必須遵守或不能做的事，一行一項會自動轉成清單。</p>
+        <textarea id="constraints" name="constraints" rows="4" aria-describedby="constraintsHint" placeholder="例如：&#10;只用提供的資料，不自行補充&#10;全文不超過 500 字"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="deliverables"><span class="num">04</span>交付成果</label>
+          <span class="tag">主要</span>
+        </div>
+        <p class="hint" id="deliverablesHint">最後要交出什麼？格式、數量、放在哪裡。</p>
+        <textarea id="deliverables" name="deliverables" rows="3" aria-describedby="deliverablesHint" placeholder="例如：一份 Markdown 文件，包含三個步驟與檢查清單"></textarea>
+      </div>
+
+      <details class="optional" id="optionalBlock">
+        <summary>選填：回報格式、優先度</summary>
+        <div class="field">
+          <div class="label-row">
+            <label for="report"><span class="num">05</span>回報格式</label>
+            <span class="tag tag-opt">選填</span>
+          </div>
+          <textarea id="report" name="report" rows="2" placeholder="例如：先給完成的成果，再列出需要人工確認的地方"></textarea>
+        </div>
+        <fieldset class="field priority">
+          <legend><span class="num">06</span>優先度 <span class="tag tag-opt">選填</span></legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="priority" value=""><span>不指定</span></label>
+            <label><input type="radio" name="priority" value="高"><span>高</span></label>
+            <label><input type="radio" name="priority" value="中"><span>中</span></label>
+            <label><input type="radio" name="priority" value="低"><span>低</span></label>
+          </div>
+        </fieldset>
+      </details>
+    </form>
+  </section>
+
+  <section class="panel preview-panel" aria-labelledby="previewTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="previewTitle">交辦卡預覽</h2>
+        <p class="panel-sub" id="progressText">主要欄位已填 0 / 4</p>
+      </div>
+      <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+    </div>
+
+    <div class="card-sheet">
+      <div class="sheet-bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <em>handoff-card.md</em>
+      </div>
+      <pre id="preview" class="preview" tabindex="0" aria-label="交辦卡預覽內容"></pre>
+    </div>
+
+    <div class="preview-actions">
+      <button type="button" class="btn btn-primary" id="copyBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span id="copyLabel">複製交辦卡</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="downloadBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        下載 .md
+      </button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="privacy-note">所有內容只在你的瀏覽器裡處理，不會上傳到任何伺服器，也不會自動儲存；重新整理頁面後內容會清空。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>AI Agent 交辦卡產生器 · 純前端靜態工具 · <a href="https://github.com/tboydar/ai-agent-handoff-card" rel="noopener">原始碼</a></p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
