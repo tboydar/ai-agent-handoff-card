@@ -154,7 +154,7 @@
     }
     if (!ok) ok = fallbackCopy(text);
     if (ok) {
-      setStatus("已複製交辦卡，可以直接貼給 AI Agent。");
+      setStatus("已複製交辦卡，可以手動貼給 Cue Agent 或其他 AI Agent。");
       copyLabel.textContent = "已複製";
       copyBtn.classList.add("is-done");
       clearTimeout(copyTimer);
@@ -180,6 +180,79 @@
     } catch (e) {
       setStatus("這個瀏覽器無法下載檔案，請改用複製。", true);
     }
+  });
+
+  var CUE_SAMPLES = {
+    research: {
+      goal: "為讀書會蒐集「混合辦公如何影響團隊協作」的主要觀點與公開研究資料。",
+      context: "這是讀書會介紹資料的第一步，交給負責研究的 Cue Agent。\n參加者是團隊主管，討論時間 60 分鐘。完成後會先由我核對，再交給資料整理 Agent。",
+      constraints: "只使用可查證的公開來源，區分事實與推論\n無法確認的資訊要標示出來\n完成後交回給我驗收，不要自行發布或傳給其他 Agent",
+      deliverables: "Markdown 清單，列出 5 筆資料；每筆包含標題、來源連結與一句摘要。",
+      report: "先列出研究結果，再列出不確定、需要人工確認的地方。",
+      priority: "中"
+    },
+    organize: {
+      goal: "把讀書會研究資料去重，歸納成三個討論主題。",
+      context: "這是讀書會介紹資料的第二步，交給負責資料整理的 Cue Agent。\n請在這裡附上已由負責人確認的研究清單與讀書會議程。",
+      constraints: "只使用我提供的資料\n保留原始來源，不補入資料中沒有的結論\n完成後交回給我驗收，不要自行發布",
+      deliverables: "Markdown 表格，欄位為：討論主題、重點、來源。\n另一份清單列出互相矛盾或待確認的地方。",
+      report: "先附上整理表，再列出待確認問題。",
+      priority: "中"
+    },
+    draft: {
+      goal: "寫一篇讓參加者在會前閱讀的讀書會介紹草稿。",
+      context: "這是讀書會介紹資料的第三步，交給負責撰寫草稿的 Cue Agent。\n讀者是參加讀書會的團隊主管。請在這裡附上已確認的整理表，以及讀書會時間與地點。",
+      constraints: "使用正體中文，全文 800 字以內\n只根據已確認的整理資料撰寫\n不要自行對外發布，最終內容由負責人核准",
+      deliverables: "一份 Markdown 草稿，包含讀書會介紹、三個討論問題與參考來源。",
+      report: "先附上草稿全文，再列出需要人工核對的內容。",
+      priority: "中"
+    }
+  };
+
+  document.querySelectorAll("[data-cue-sample]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sample = CUE_SAMPLES[btn.getAttribute("data-cue-sample")];
+      if (!sample) return;
+      ids.forEach(function (id) { el[id].value = sample[id]; });
+      var r = form.querySelector('input[name="priority"][value="' + sample.priority + '"]');
+      if (r) r.checked = true;
+      optionalBlock.open = true;
+      render();
+      setStatus("已載入 Cue 流程範例，可以直接修改；完成後複製並手動貼給 Cue Agent。");
+      el.goal.focus({ preventScroll: true });
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("tool").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  document.querySelectorAll("[data-copy-invite]").forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      var prefix = btn.getAttribute("data-copy-invite");
+      var code = document.getElementById(prefix + "Code");
+      var msg = document.getElementById(prefix + "Status");
+      var text = code.textContent.trim();
+      var ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+      }
+      if (!ok) {
+        ok = fallbackCopy(text);
+        btn.focus({ preventScroll: true });
+      }
+      msg.textContent = "";
+      if (ok) {
+        msg.textContent = "已複製邀請碼 " + text + "。";
+      } else {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+        msg.textContent = "無法自動複製，已選取邀請碼，請手動複製 " + text + "。";
+      }
+    });
   });
 
   render();
