@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js og.png.b64 _site/ 2>/dev/null || true
+          base64 -d og.png.b64 > _site/og.png
+          ls -la _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -30,7 +36,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
