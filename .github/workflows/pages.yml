@@ -26,7 +26,7 @@ jobs:
       - name: Build site
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js og.png.b64 _site/ 2>/dev/null || true
+          cp index.html styles.css app.js _site/
           base64 -d og.png.b64 > _site/og.png
           ls -la _site
       - name: Configure Pages

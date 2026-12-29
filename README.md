@@ -33,7 +33,7 @@ python3 -m http.server 8000
 
 ## 部署
 
-推送到 `main` 後，由 GitHub Actions（`.github/workflows/pages.yml`）自動部署到 GitHub Pages。
+推送到 `main` 後，由 GitHub Actions（`.github/workflows/pages.yml`）自動部署到 GitHub Pages。首次啟用需在 repository 的 Settings > Pages 將 Source 設為 GitHub Actions。
 
 ## 檔案
 
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 | `index.html` | 頁面結構與 meta 資訊 |
 | `styles.css` | 樣式與響應式版面 |
 | `app.js` | 表單、預覽、複製、下載與 Three.js 視覺 |
-| `og.png` | 社群分享預覽圖（1200×630） |
+| `og.png.b64` | 社群分享預覽圖 `og.png`（1200×630）的 base64；部署時由 workflow 解碼成 `og.png` |
 | `.nojekyll` | 讓 GitHub Pages 直接提供靜態檔案 |
 
 ## 授權
